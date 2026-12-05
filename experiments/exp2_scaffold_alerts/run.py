@@ -36,8 +36,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "backend"))
+sys.path.insert(0, str(REPO / "code"))
 
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, Crippen, Descriptors, Lipinski, rdChemReactions
@@ -46,7 +46,10 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 
 RDLogger.DisableLog("rdApp.*")
 
-from app.services.lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
+try:
+    from app.services.lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
+except ModuleNotFoundError:
+    from lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
 
 
 # ───── PAINS / Brenk filter setup (process-local cache) ─────

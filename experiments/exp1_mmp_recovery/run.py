@@ -37,8 +37,8 @@ from typing import Iterable
 
 # ── Path injection to import the production SMIRKS library ──
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "backend"))
+sys.path.insert(0, str(REPO / "code"))
 
 from rdkit import Chem, DataStructs, RDLogger
 from rdkit.Chem import AllChem, rdChemReactions
@@ -46,7 +46,10 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 
 RDLogger.DisableLog("rdApp.*")
 
-from app.services.lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
+try:
+    from app.services.lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
+except ModuleNotFoundError:
+    from lead_optimizer.smirks_library import SMIRKS_LIBRARY  # noqa: E402
 
 
 @dataclass

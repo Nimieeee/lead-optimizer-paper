@@ -157,8 +157,8 @@ The manuscript names a number of standard cheminformatics methods, named filters
 
 #### D3. Chemprop V2's role in ADMET-AI
 
-- **Location:** §2.5 "single forward pass through the upstream `admet_ai` Chemprop-v2 Graph Neural Network⁵ on the lead molecule yields the 54-endpoint baseline".
-- **Issue:** The connection (ADMET-AI uses Chemprop V2 internally) is itself a citable claim, it is documented in the ADMET-AI paper (ref 2). No new citation needed; this is just an editorial note that ref 2 already substantiates this claim.
+- **Location:** §2.5 "single forward pass through the upstream `admet_ai` Chemprop-v2 Graph Neural Network⁵ on the lead molecule yields the 52-endpoint baseline".
+- **Issue:** The connection (ADMET-AI uses Chemprop V2 internally) is itself a citable claim, it is documented in the ADMET-AI paper (ref 2). No new citation needed; this is just an editorial note that ref 2 already substantiates this claim (with 52 canonical endpoints: 41 ML + 11 RDKit).
 
 ### E. Load-bearing software not cited
 

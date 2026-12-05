@@ -77,7 +77,7 @@ This is what I'd commit to writing if you greenlight Option B:
 - Will not claim NAPLEX accuracy (none measured; will not appear in this paper).
 - Will not claim citation-faithfulness numbers (defer to a future deep-research paper).
 - Will report the SMIRKS library size honestly: **479 entries across 22 categories**, all marked `validated=True`, with the caveat that validation is curation-asserted, not runtime-gated.
-- Will not claim 104 ADMET endpoints, the runtime surfaces ~54 (UI count); code/paper agreement comes first.
+- Will not claim 104 ADMET endpoints (52 base + 52 DrugBank percentiles) or 54 (UI post-processor count); the runtime defines 52 valid unique endpoints (41 ML + 11 RDKit); code/paper agreement comes first.
 - Will not claim DDI accuracy (LLM-driven, not validated).
 
 ---

@@ -55,8 +55,8 @@ The honest summary: **Benchside is a production-grade orchestration layer built 
 - SVG structure rendering and PDF/DOCX export with Mermaid + Markdown safety processing
 
 ### Concrete numbers
-- **54 endpoints actually surfaced** in the UI, across 7 groups (Physicochemical 9, Drug-Likeness 5, Absorption 8, Distribution 3, Metabolism 8, Excretion 3, Toxicity 18 including 12 Tox21 alerts).
-- The pydantic response model has `endpoints: int = 104` as a **hardcoded default**, that is where "104 endpoints" comes from in docs. Not a runtime count.
+- **54 endpoints actually surfaced** in the UI, across 7 groups (Physicochemical 9, Drug-Likeness 5, Absorption 8, Distribution 3, Metabolism 8, Excretion 3, Toxicity 18 including 12 Tox21 alerts). Note that canonical ADMET-AI and `context_analyzer.py` define **52 valid unique endpoints** (41 ML endpoints + 11 RDKit properties); the UI count of 54 includes redundant descriptor columns while omitting `LD50_Zhu`.
+- The pydantic response model has `endpoints: int = 104` as a **hardcoded default** (reflecting 52 prediction endpoints plus 52 DrugBank percentile columns), that is where "104 endpoints" comes from in docs. Not a runtime count.
 - `LD50_Zhu` is computed and confidence-mapped but **never displayed** (missing from `property_groups`).
 - **Latent bug**, Tox21 prefix mismatch: `_generate_ai_interpretation` greps for `Tox21_*`, but ADMET-AI emits `NR-*` / `SR-*`. The AI-interpretation Tox21-alert branch is dead code.
 
@@ -284,7 +284,7 @@ These are the numbers/claims where what the docs say is **not** what the code do
 
 | Claim in docs / prompts | Reality in code | Source |
 |---|---|---|
-| 104 ADMET endpoints | **54** surfaced in UI; "104" is a pydantic default | §1 |
+| 104 ADMET endpoints | **52** canonical endpoints recognized by predictor/context analyzer (41 ML + 11 RDKit); **54** surfaced in UI; "104" is an artifact of 52 base endpoints + 52 DrugBank percentile columns | §1 |
 | ~~479 SMIRKS entries~~ | **CORRECTED 2026-06-10:** Phase 1 grep miscounted; the true count, by `from app.services.lead_optimizer.smirks_library import SMIRKS_LIBRARY; len(SMIRKS_LIBRARY)`, is **479** across **22 distinct category-field values** and 35 distinct key prefixes. CLAUDE.md was right. | §2 |
 | 500+ drugs in drugPool | **129 entries** | §1, §5 |
 | 24 services registered | **37 slots** in ServiceContainer (counted `self._services['...']` assignments at `backend/app/core/container.py`); earlier inventory said 39, both differ from CLAUDE.md's "24". Final number: 37. | §5 |

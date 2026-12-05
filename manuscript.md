@@ -72,7 +72,7 @@ In the same stage, the Bemis–Murcko scaffold SMARTS is appended to the restric
 
 ### 2.5 ADMET profile, project-context analysis, and optimization agent (stages 4–6)
 
-**Stage 4, Lead ADMET profile.** A single forward pass through the upstream `admet_ai` (2), built on the Chemprop V2 Graph Neural Network framework (3; 4), on the lead molecule yields the 54-endpoint baseline. These values are consumed by stage 5 as the prior the optimization should improve on, and by stage 10 as the thresholds the screen will enforce.
+**Stage 4, Lead ADMET profile.** A single forward pass through the upstream `admet_ai` (2), built on the Chemprop V2 Graph Neural Network framework (3; 4), on the lead molecule yields the 52-endpoint baseline. These values are consumed by stage 5 as the prior the optimization should improve on, and by stage 10 as the thresholds the screen will enforce.
 
 **Stage 5, Project-context analysis.** A structured-output language model reads the user-supplied project-context text (§2.1, input iii) and emits a typed `ContextAnalysis` record containing (a) per-endpoint priority weights (e.g. for a CNS lead, BBB-permeability weight is elevated and CYP-substrate penalty is softened relative to a peripheral-target weighting), (b) hard-stop thresholds (e.g. hERG > 0.5 hard-rejects), and (c) a single-sentence primary-optimization goal. This is where the indication-specific shape of the rest of the pipeline is established; without a project-context input the system falls back to a generic balanced-weighting default.
 
